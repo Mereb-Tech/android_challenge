@@ -4,6 +4,8 @@ import com.example.androidchallenge.grpc.GreeterGrpc;
 import com.example.androidchallenge.grpc.HelloReply;
 import com.example.androidchallenge.grpc.HelloRequest;
 
+import java.util.UUID;
+
 import io.grpc.Server;
 import io.grpc.ServerBuilder;
 import io.grpc.stub.StreamObserver;
@@ -17,7 +19,11 @@ public class HelloServer {
         @Override
         public void sayHello(HelloRequest req, StreamObserver<HelloReply> responseObserver) {
             String name = req.getName().isEmpty() ? "World" : req.getName();
-            responseObserver.onNext(HelloReply.newBuilder().setMessage("Hello, " + name + "!").build());
+            HelloReply reply = HelloReply.newBuilder()
+                    .setMessage("Hello, " + name + "!")
+                    .setId(UUID.randomUUID().toString())
+                    .build();
+            responseObserver.onNext(reply);
             responseObserver.onCompleted();
         }
     }
